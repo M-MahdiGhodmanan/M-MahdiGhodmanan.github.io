@@ -4,93 +4,138 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mahdi Ghodmanan — Computer Engineering & AI</title>
-<meta name="description" content="Mahdi Ghodmanan, B.Sc. Computer Engineering student at the University of Isfahan. Python, PyTorch and AI engineering.">
+<meta name="description" content="Mahdi Ghodmanan, B.Sc. Computer Engineering student at the University of Isfahan. Python, PyTorch, AI engineering, backend and game development.">
+<meta property="og:title" content="Mahdi Ghodmanan — Computer Engineering & AI">
+<meta property="og:description" content="Building software where solid engineering meets artificial intelligence.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="preload" as="image" href="assets/hero.jpg">
 <style>
-@font-face{font-family:'Vazirmatn';src:url('assets/Vazirmatn-Regular.ttf') format('truetype');font-weight:400}
-@font-face{font-family:'Vazirmatn';src:url('assets/Vazirmatn-Bold.ttf') format('truetype');font-weight:700}
+@font-face{font-family:'Vazirmatn';src:url('assets/Vazirmatn-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Vazirmatn';src:url('assets/Vazirmatn-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0a0c;--panel:#121216;--line:#23232a;--text:#f2f2f0;--muted:#9a9aa3;--accent:#2dd4bf}
+:root{--bg:#07090c;--panel:#0e1218;--panel2:#111722;--line:#1e2a33;--text:#f2f5f4;--muted:#9fb0ad;--accent:#2dd4bf;--accent2:#14b8a6;--glow:rgba(45,212,191,.35)}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.6;overflow-x:hidden}
 body.fa{font-family:'Vazirmatn',Tahoma,sans-serif}
+::selection{background:var(--accent);color:#04211c}
 a{color:var(--text);text-decoration:none}
 a:hover{color:var(--accent)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{position:fixed;inset-inline:0;top:0;background:rgba(10,10,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+#progress{position:fixed;top:0;inset-inline-start:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));z-index:30;box-shadow:0 0 12px var(--glow)}
+header{position:fixed;inset-inline:0;top:0;background:rgba(7,9,12,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(45,212,191,.14);z-index:20;transition:background .3s}
+header.scrolled{background:rgba(7,9,12,.94)}
 nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-family:Helvetica,Arial,sans-serif}
 body.fa nav{font-family:'Vazirmatn',Tahoma,sans-serif}
 .logo{font-weight:700;letter-spacing:.14em;font-size:14px;text-transform:uppercase}
-.links{display:flex;gap:26px;align-items:center;font-size:14px}
-.links a{color:var(--muted)}
-.links a:hover{color:var(--accent)}
-#langBtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:13px;font-family:inherit}
-#langBtn:hover{border-color:var(--accent);color:var(--accent)}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 80px}
-.kicker{font-family:Helvetica,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--accent);margin-bottom:26px}
+.logo b{color:var(--accent)}
+.links{display:flex;gap:24px;align-items:center;font-size:14px}
+.links a{color:var(--muted);position:relative;padding:4px 0;transition:color .25s}
+.links a::after{content:'';position:absolute;inset-inline-start:0;bottom:0;height:2px;width:0;background:var(--accent);transition:width .3s}
+.links a:hover,.links a.active{color:var(--accent)}
+.links a:hover::after,.links a.active::after{width:100%}
+#langBtn{background:rgba(45,212,191,.08);border:1px solid rgba(45,212,191,.4);color:var(--text);border-radius:999px;padding:6px 16px;cursor:pointer;font-size:13px;font-family:inherit;transition:.25s}
+#langBtn:hover{background:var(--accent);color:#04211c;box-shadow:0 0 18px var(--glow)}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:140px 0 90px;overflow:hidden}
+.hero-bg{position:absolute;inset:-6% 0;background:url('assets/hero.jpg') center/cover no-repeat;opacity:.85;will-change:transform}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,12,.94) 8%,rgba(7,9,12,.62) 46%,rgba(7,9,12,.18) 78%),linear-gradient(0deg,var(--bg) 2%,transparent 34%)}
+html[dir=rtl] .hero::after{background:linear-gradient(-90deg,rgba(7,9,12,.94) 8%,rgba(7,9,12,.62) 46%,rgba(7,9,12,.18) 78%),linear-gradient(0deg,var(--bg) 2%,transparent 34%)}
+#particles{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-inner{position:relative;z-index:2;width:100%}
+.kicker{font-family:Helvetica,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--accent);margin-bottom:26px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:'';width:44px;height:1px;background:var(--accent);box-shadow:0 0 10px var(--glow)}
 body.fa .kicker{font-family:'Vazirmatn',Tahoma,sans-serif;letter-spacing:0}
-h1{font-size:clamp(52px,10vw,118px);line-height:1.02;font-weight:400;letter-spacing:-.01em}
-h1 .thin{display:block;color:var(--muted)}
-.hero p{max-width:620px;color:var(--muted);font-size:19px;margin-top:34px}
+h1{font-size:clamp(54px,10vw,122px);line-height:1.02;font-weight:400;letter-spacing:-.01em;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+h1 .thin{display:block;color:var(--accent)}
+.hero p{max-width:620px;color:#c4d2cf;font-size:19px;margin-top:34px}
 .cta{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;font-family:Helvetica,Arial,sans-serif}
 body.fa .cta{font-family:'Vazirmatn',Tahoma,sans-serif}
-.btn{border:1px solid var(--text);padding:13px 30px;border-radius:999px;font-size:14px;transition:.2s}
-.btn:hover{background:var(--accent);border-color:var(--accent);color:#06231f}
-.btn.ghost{border-color:var(--line);color:var(--muted)}
-.btn.ghost:hover{color:#06231f}
-section{padding:96px 0;border-top:1px solid var(--line)}
-h2{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:44px;font-weight:600}
-body.fa h2{font-family:'Vazirmatn',Tahoma,sans-serif;letter-spacing:0;font-size:16px}
-.about{font-size:clamp(22px,3.4vw,32px);line-height:1.5;max-width:820px}
+.btn{border:1px solid rgba(242,245,244,.65);padding:13px 30px;border-radius:999px;font-size:14px;transition:.25s;background:rgba(7,9,12,.35);backdrop-filter:blur(6px)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#04211c;box-shadow:0 8px 30px var(--glow);transform:translateY(-2px)}
+.btn.ghost{border-color:rgba(45,212,191,.45);color:#d7e6e2}
+.btn.ghost:hover{color:#04211c}
+.scroll-hint{position:absolute;bottom:28px;inset-inline-start:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:22px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+section{padding:96px 0;border-top:1px solid var(--line);position:relative}
+h2{font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin-bottom:44px;font-weight:600;display:flex;align-items:center;gap:16px}
+h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(45,212,191,.45),transparent)}
+html[dir=rtl] h2::after{background:linear-gradient(-90deg,rgba(45,212,191,.45),transparent)}
+body.fa h2{font-family:'Vazirmatn',Tahoma,sans-serif;letter-spacing:0;font-size:17px}
+.about{font-size:clamp(22px,3.4vw,32px);line-height:1.55;max-width:840px}
 .about em{color:var(--accent);font-style:normal}
-.edu{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 0;border-bottom:1px solid var(--line)}
+.edu{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:30px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--panel2),var(--panel));transition:.3s}
+.edu:hover{border-color:rgba(45,212,191,.5);box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 0 1px rgba(45,212,191,.12)}
 .edu h3{font-size:24px;font-weight:400}
 .edu .where{color:var(--muted)}
-.edu .when{font-family:Helvetica,Arial,sans-serif;color:var(--muted);font-size:14px}
+.edu .when{font-family:Helvetica,Arial,sans-serif;color:var(--accent);font-size:14px}
 body.fa .edu .when{font-family:'Vazirmatn',Tahoma,sans-serif}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.skill{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.skill{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .3s,border-color .3s,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.skill:hover{border-color:rgba(45,212,191,.55);box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .skill h3{font-size:21px;font-weight:400;margin-bottom:8px}
 .skill p{color:var(--muted);font-size:15px}
+.interests{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.interest{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);min-height:380px;display:flex;align-items:flex-end;transform-style:preserve-3d;will-change:transform;transition:border-color .3s,box-shadow .3s;background:var(--panel)}
+.interest:hover{border-color:rgba(45,212,191,.6);box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 34px rgba(45,212,191,.14)}
+.interest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.interest:hover img{transform:scale(1.08)}
+.interest .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,8,10,.96) 6%,rgba(4,8,10,.55) 44%,transparent 72%)}
+.interest .body{position:relative;padding:28px;transform:translateZ(34px)}
+.interest h3{font-size:25px;font-weight:400;margin-bottom:8px}
+.interest p{color:#b9c9c5;font-size:15px}
 .projects{display:grid;gap:26px}
-.project{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr}
-.project img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;min-height:260px}
+.project{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1.1fr 1fr;transition:border-color .3s,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.project:hover{border-color:rgba(45,212,191,.55);box-shadow:0 22px 54px rgba(0,0,0,.55)}
+.project .shot{overflow:hidden;min-height:260px}
+.project img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.project:hover img{transform:scale(1.05)}
 .project .body{padding:36px}
 .project h3{font-size:30px;font-weight:400;margin-bottom:12px}
 .project p{color:var(--muted);margin-bottom:18px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;font-family:Helvetica,Arial,sans-serif}
 body.fa .tags{font-family:'Vazirmatn',Tahoma,sans-serif}
-.tag{border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:12px;color:var(--muted)}
+.tag{border:1px solid rgba(45,212,191,.35);border-radius:999px;padding:4px 13px;font-size:12px;color:#bfe9e1;background:rgba(45,212,191,.06)}
 .plinks{display:flex;gap:20px;font-family:Helvetica,Arial,sans-serif;font-size:14px}
 body.fa .plinks{font-family:'Vazirmatn',Tahoma,sans-serif}
 .plinks a{color:var(--accent)}
+.plinks a:hover{text-decoration:underline}
 .contact-big{font-size:clamp(30px,5.4vw,56px);line-height:1.25;max-width:760px}
 .mails{margin-top:40px;display:grid;gap:14px;font-family:Helvetica,Arial,sans-serif}
 body.fa .mails{font-family:'Vazirmatn',Tahoma,sans-serif}
-.mail{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:20px 24px;background:var(--panel)}
+.mail{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:20px 24px;background:linear-gradient(135deg,var(--panel2),var(--panel));transition:.3s}
+.mail:hover{border-color:rgba(45,212,191,.55);transform:translateY(-2px)}
 .mail .label{color:var(--muted);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 body.fa .mail .label{letter-spacing:0}
 .mail a{color:var(--accent);direction:ltr;unicode-bidi:embed}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:Helvetica,Arial,sans-serif}
 body.fa footer{font-family:'Vazirmatn',Tahoma,sans-serif}
-@media(max-width:760px){.project{grid-template-columns:1fr}.links a{display:none}.hero{padding-top:110px}}
-@media print{header,.cta,#langBtn{display:none}body{background:#fff;color:#111}section{padding:34px 0}.skill,.project,.mail{background:#fff}.hero{min-height:auto;padding:40px 0}}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@media(max-width:760px){.project{grid-template-columns:1fr}.links a{display:none}.hero{padding-top:120px}.interest{min-height:320px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#particles{display:none}}
+@media print{header,.cta,#langBtn,#progress,.scroll-hint,#particles{display:none}body{background:#fff;color:#111}section{padding:34px 0}.skill,.project,.mail,.edu{background:#fff}.hero{min-height:auto;padding:40px 0}.hero-bg{display:none}.hero::after{display:none}h1 .thin{color:#111;-webkit-text-fill-color:#111}.interest{min-height:0}.interest img{display:none}.interest .body{color:#111}.interest p{color:#333}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<div class="logo" data-en="Mahdi Ghodmanan" data-fa="محمد مهدی قدمنان">Mahdi Ghodmanan</div>
+<div id="progress" aria-hidden="true"></div>
+<header id="siteHeader"><div class="wrap"><nav aria-label="Main">
+<div class="logo"><b>◆</b> <span data-en="Mahdi Ghodmanan" data-fa="محمد مهدی قدمنان">Mahdi Ghodmanan</span></div>
 <div class="links">
 <a href="#about" data-en="About" data-fa="درباره">About</a>
 <a href="#education" data-en="Education" data-fa="تحصیلات">Education</a>
 <a href="#skills" data-en="Skills" data-fa="مهارت‌ها">Skills</a>
+<a href="#interests" data-en="Interests" data-fa="علاقه‌مندی‌ها">Interests</a>
 <a href="#projects" data-en="Projects" data-fa="پروژه‌ها">Projects</a>
 <a href="#contact" data-en="Contact" data-fa="تماس">Contact</a>
-<button id="langBtn" onclick="toggleLang()">فارسی</button>
+<button id="langBtn" onclick="toggleLang()" aria-label="Switch language">فارسی</button>
 </div></nav></div></header>
 
-<div class="wrap">
-<div class="hero">
-<div class="kicker" data-en="Computer Engineering · AI Engineering" data-fa="مهندسی کامپیوتر · مهندسی هوش مصنوعی">Computer Engineering · AI Engineering</div>
+<div class="hero" id="top">
+<div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="wrap hero-inner">
+<div class="kicker reveal in" data-en="Computer Engineering · AI Engineering" data-fa="مهندسی کامپیوتر · مهندسی هوش مصنوعی">Computer Engineering · AI Engineering</div>
 <h1><span data-en="Mahdi" data-fa="محمد مهدی">Mahdi</span><span class="thin" data-en="Ghodmanan" data-fa="قدمنان">Ghodmanan</span></h1>
 <p data-en="B.Sc. Computer Engineering student at the University of Isfahan, building software where solid engineering meets artificial intelligence — from production desktop systems to AI agents." data-fa="دانشجوی کارشناسی مهندسی کامپیوتر دانشگاه اصفهان؛ نرم‌افزار می‌سازم در نقطهٔ تلاقی مهندسی دقیق و هوش مصنوعی — از سامانه‌های دسکتاپ واقعی تا ایجنت‌های هوش مصنوعی.">B.Sc. Computer Engineering student at the University of Isfahan, building software where solid engineering meets artificial intelligence — from production desktop systems to AI agents.</p>
 <div class="cta">
@@ -99,33 +144,58 @@ body.fa footer{font-family:'Vazirmatn',Tahoma,sans-serif}
 <a class="btn ghost" href="#contact" data-en="Contact" data-fa="تماس">Contact</a>
 </div>
 </div>
+<div class="scroll-hint" aria-hidden="true">⌄</div>
+</div>
 
-<section id="about"><h2 data-en="About" data-fa="درباره من">About</h2>
-<p class="about" data-en="I design and ship complete software systems: data models that cannot be corrupted, interfaces people actually enjoy, and AI components that earn their place. My work spans <em>desktop applications</em>, <em>local-network systems</em> and <em>AI agents</em>." data-fa="سامانه‌های نرم‌افزاری کامل طراحی و منتشر می‌کنم: مدل‌های داده‌ای که خراب نمی‌شوند، رابط‌هایی که کاربر واقعاً دوست دارد و مؤلفه‌های هوش مصنوعی که جایشان را ثابت می‌کنند. کار من <em>برنامه‌های دسکتاپ</em>، <em>سامانه‌های شبکه محلی</em> و <em>ایجنت‌های هوش مصنوعی</em> را در بر می‌گیرد.">I design and ship complete software systems: data models that cannot be corrupted, interfaces people actually enjoy, and AI components that earn their place. My work spans <em>desktop applications</em>, <em>local-network systems</em> and <em>AI agents</em>.</p>
+<div class="wrap">
+<section id="about"><h2 class="reveal" data-en="About" data-fa="درباره من">About</h2>
+<p class="about reveal" data-en="I design and ship complete software systems: data models that cannot be corrupted, interfaces people actually enjoy, and AI components that earn their place. My work spans <em>desktop applications</em>, <em>local-network systems</em> and <em>AI agents</em>." data-fa="سامانه‌های نرم‌افزاری کامل طراحی و منتشر می‌کنم: مدل‌های داده‌ای که خراب نمی‌شوند، رابط‌هایی که کاربر واقعاً دوست دارد و مؤلفه‌های هوش مصنوعی که جایشان را ثابت می‌کنند. کار من <em>برنامه‌های دسکتاپ</em>، <em>سامانه‌های شبکه محلی</em> و <em>ایجنت‌های هوش مصنوعی</em> را در بر می‌گیرد.">I design and ship complete software systems: data models that cannot be corrupted, interfaces people actually enjoy, and AI components that earn their place. My work spans <em>desktop applications</em>, <em>local-network systems</em> and <em>AI agents</em>.</p>
 </section>
 
-<section id="education"><h2 data-en="Education" data-fa="تحصیلات">Education</h2>
-<div class="edu"><div><h3 data-en="B.Sc. in Computer Engineering" data-fa="کارشناسی مهندسی کامپیوتر">B.Sc. in Computer Engineering</h3><div class="where" data-en="University of Isfahan" data-fa="دانشگاه اصفهان">University of Isfahan</div></div><div class="when" data-en="2023 — Present" data-fa="۱۴۰۲ — تاکنون">2023 — Present</div></div>
+<section id="education"><h2 class="reveal" data-en="Education" data-fa="تحصیلات">Education</h2>
+<div class="edu reveal"><div><h3 data-en="B.Sc. in Computer Engineering" data-fa="کارشناسی مهندسی کامپیوتر">B.Sc. in Computer Engineering</h3><div class="where" data-en="University of Isfahan" data-fa="دانشگاه اصفهان">University of Isfahan</div></div><div class="when" data-en="2023 — Present" data-fa="۱۴۰۲ — تاکنون">2023 — Present</div></div>
 </section>
 
-<section id="skills"><h2 data-en="Skills" data-fa="مهارت‌ها">Skills</h2>
+<section id="skills"><h2 class="reveal" data-en="Skills" data-fa="مهارت‌ها">Skills</h2>
 <div class="skills">
-<div class="skill"><h3>Python</h3><p data-en="Desktop applications, automation, back-end services and tooling." data-fa="برنامه‌های دسکتاپ، خودکارسازی، سرویس‌های بک‌اند و ابزارسازی.">Desktop applications, automation, back-end services and tooling.</p></div>
-<div class="skill"><h3>PyTorch</h3><p data-en="Deep learning models, training pipelines and experimentation." data-fa="مدل‌های یادگیری عمیق، خطوط آموزش و آزمایش.">Deep learning models, training pipelines and experimentation.</p></div>
-<div class="skill"><h3 data-en="AI Engineering" data-fa="مهندسی هوش مصنوعی">AI Engineering</h3><p data-en="LLM agents, retrieval, evaluation and production AI features." data-fa="ایجنت‌های مدل زبانی، بازیابی، ارزیابی و قابلیت‌های هوش مصنوعی در محصول.">LLM agents, retrieval, evaluation and production AI features.</p></div>
-<div class="skill"><h3 data-en="English" data-fa="زبان انگلیسی">English</h3><p data-en="Professional working proficiency for documentation and collaboration." data-fa="توانایی حرفه‌ای برای مستندات و همکاری.">Professional working proficiency for documentation and collaboration.</p></div>
+<div class="skill tilt reveal"><h3>Python</h3><p data-en="Desktop applications, automation, back-end services and tooling." data-fa="برنامه‌های دسکتاپ، خودکارسازی، سرویس‌های بک‌اند و ابزارسازی.">Desktop applications, automation, back-end services and tooling.</p></div>
+<div class="skill tilt reveal d1"><h3>PyTorch</h3><p data-en="Deep learning models, training pipelines and experimentation." data-fa="مدل‌های یادگیری عمیق، خطوط آموزش و آزمایش.">Deep learning models, training pipelines and experimentation.</p></div>
+<div class="skill tilt reveal d2"><h3 data-en="AI Engineering" data-fa="مهندسی هوش مصنوعی">AI Engineering</h3><p data-en="LLM agents, retrieval, evaluation and production AI features." data-fa="ایجنت‌های مدل زبانی، بازیابی، ارزیابی و قابلیت‌های هوش مصنوعی در محصول.">LLM agents, retrieval, evaluation and production AI features.</p></div>
+<div class="skill tilt reveal d3"><h3 data-en="English" data-fa="زبان انگلیسی">English</h3><p data-en="Professional working proficiency for documentation and collaboration." data-fa="توانایی حرفه‌ای برای مستندات و همکاری.">Professional working proficiency for documentation and collaboration.</p></div>
 </div></section>
 
-<section id="projects"><h2 data-en="Selected Projects" data-fa="پروژه‌های منتخب">Selected Projects</h2>
+<section id="interests"><h2 class="reveal" data-en="Interests" data-fa="علاقه‌مندی‌ها">Interests</h2>
+<div class="interests">
+<article class="interest tilt reveal">
+<img src="assets/interest-backend.jpg" alt="Abstract backend architecture with glowing turquoise data streams" loading="lazy" width="900" height="600">
+<div class="shade"></div>
+<div class="body"><h3 data-en="Backend Development" data-fa="توسعه بک‌اند">Backend Development</h3>
+<p data-en="APIs, data models and systems that stay correct under real-world pressure — the invisible half of every product I build." data-fa="APIها، مدل‌های داده و سامانه‌هایی که زیر فشار دنیای واقعی درست می‌مانند؛ نیمهٔ نامرئی هر محصولی که می‌سازم.">APIs, data models and systems that stay correct under real-world pressure — the invisible half of every product I build.</p></div>
+</article>
+<article class="interest tilt reveal d1">
+<img src="assets/interest-ai.jpg" alt="Abstract neural network sphere in turquoise light" loading="lazy" width="900" height="900">
+<div class="shade"></div>
+<div class="body"><h3 data-en="AI Development" data-fa="توسعه هوش مصنوعی">AI Development</h3>
+<p data-en="From PyTorch experiments to LLM agents in production — building AI that does real work, not demos." data-fa="از آزمایش‌های PyTorch تا ایجنت‌های مدل زبانی در محصول واقعی؛ ساخت هوش مصنوعی‌ای که کار واقعی انجام می‌دهد، نه دمو.">From PyTorch experiments to LLM agents in production — building AI that does real work, not demos.</p></div>
+</article>
+<article class="interest tilt reveal d2">
+<img src="assets/interest-game.jpg" alt="Abstract low-poly game world in turquoise light" loading="lazy" width="900" height="600">
+<div class="shade"></div>
+<div class="body"><h3 data-en="Game Development" data-fa="توسعه بازی">Game Development</h3>
+<p data-en="Interactive worlds, game systems and the engineering behind play — where performance and imagination meet." data-fa="دنیاهای تعاملی، سامانه‌های بازی و مهندسی پشت سرگرمی؛ جایی که کارایی و تخیل به هم می‌رسند.">Interactive worlds, game systems and the engineering behind play — where performance and imagination meet.</p></div>
+</article>
+</div></section>
+
+<section id="projects"><h2 class="reveal" data-en="Selected Projects" data-fa="پروژه‌های منتخب">Selected Projects</h2>
 <div class="projects">
-<article class="project">
-<img src="assets/qanun-dashboard.png" alt="Qanun dashboard">
+<article class="project tilt reveal">
+<div class="shot"><img src="assets/qanun-dashboard.png" alt="Qanun dashboard" loading="lazy"></div>
 <div class="body"><h3>Qanun</h3>
 <p data-en="Pharmacy inventory and sales management system for Windows: derived stock with FEFO allocation, immutable history, LAN client–server operation, role-based access, Persian RTL interface, printed invoices, backup and a complete illustrated user manual." data-fa="سامانه مدیریت انبار و فروش داروخانه برای ویندوز: موجودی مشتق با تخصیص FEFO، تاریخچه تغییرناپذیر، کار مشتری‌ـ‌سرور روی شبکه محلی، دسترسی نقش‌محور، رابط فارسی راست‌به‌چپ، چاپ فاکتور، پشتیبان‌گیری و یوزر منوال کامل مصور.">Pharmacy inventory and sales management system for Windows: derived stock with FEFO allocation, immutable history, LAN client–server operation, role-based access, Persian RTL interface, printed invoices, backup and a complete illustrated user manual.</p>
 <div class="tags"><span class="tag">Python</span><span class="tag">PySide6</span><span class="tag">SQLite</span><span class="tag">LAN</span></div>
 <div class="plinks"><a href="https://github.com/M-MahdiGhodmanan/Qanun" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/M-MahdiGhodmanan/Qanun/releases" target="_blank" rel="noopener" data-en="Releases" data-fa="نسخه‌ها">Releases</a></div>
 </div></article>
-<article class="project">
+<article class="project tilt reveal">
 <div class="body" style="grid-column:1/-1"><h3>Muse Telegram Assistant</h3>
 <p data-en="Open-source Telegram assistant agent on Cloudflare Workers: live task status, queueing, Workers AI voice transcription and instant titles, dashboard and private mini app — documented in English and Persian for anyone to run their own." data-fa="ایجنت دستیار تلگرام متن‌باز روی Cloudflare Workers: وضعیت زنده تسک، صف‌بندی، تبدیل ویس به متن و عنوان فوری با Workers AI، داشبورد و مینی‌اپ خصوصی — با مستندات انگلیسی و فارسی برای راه‌اندازی توسط هر کاربر.">Open-source Telegram assistant agent on Cloudflare Workers: live task status, queueing, Workers AI voice transcription and instant titles, dashboard and private mini app — documented in English and Persian for anyone to run their own.</p>
 <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">Telegram</span><span class="tag">Workers AI</span><span class="tag">D1</span></div>
@@ -133,12 +203,12 @@ body.fa footer{font-family:'Vazirmatn',Tahoma,sans-serif}
 </div></article>
 </div></section>
 
-<section id="contact"><h2 data-en="Contact" data-fa="تماس">Contact</h2>
-<p class="contact-big" data-en="Let's build something that works." data-fa="بیایید چیزی بسازیم که واقعاً کار کند.">Let's build something that works.</p>
+<section id="contact"><h2 class="reveal" data-en="Contact" data-fa="تماس">Contact</h2>
+<p class="contact-big reveal" data-en="Let's build something that works." data-fa="بیایید چیزی بسازیم که واقعاً کار کند.">Let's build something that works.</p>
 <div class="mails">
-<div class="mail"><span class="label" data-en="Email" data-fa="ایمیل">Email</span><a href="mailto:mahdi.ghodmanan@outlook.com">mahdi.ghodmanan@outlook.com</a></div>
-<div class="mail"><span class="label" data-en="University email" data-fa="ایمیل دانشگاهی">University email</span><a href="mailto:m.ghodmanan@mehr.ui.ac.ir">m.ghodmanan@mehr.ui.ac.ir</a></div>
-<div class="mail"><span class="label">GitHub</span><a href="https://github.com/M-MahdiGhodmanan" target="_blank" rel="noopener">github.com/M-MahdiGhodmanan</a></div>
+<div class="mail reveal"><span class="label" data-en="Email" data-fa="ایمیل">Email</span><a href="mailto:mahdi.ghodmanan@outlook.com">mahdi.ghodmanan@outlook.com</a></div>
+<div class="mail reveal d1"><span class="label" data-en="University email" data-fa="ایمیل دانشگاهی">University email</span><a href="mailto:m.ghodmanan@mehr.ui.ac.ir">m.ghodmanan@mehr.ui.ac.ir</a></div>
+<div class="mail reveal d2"><span class="label">GitHub</span><a href="https://github.com/M-MahdiGhodmanan" target="_blank" rel="noopener">github.com/M-MahdiGhodmanan</a></div>
 </div></section>
 
 <footer><span data-en="© 2026 Mahdi Ghodmanan" data-fa="© ۲۰۲۶ محمد مهدی قدمنان">© 2026 Mahdi Ghodmanan</span><span data-en="University of Isfahan · Computer Engineering" data-fa="دانشگاه اصفهان · مهندسی کامپیوتر">University of Isfahan · Computer Engineering</span></footer>
@@ -148,6 +218,38 @@ let lang=localStorage.getItem('lang')||'en';
 function apply(l){lang=l;document.documentElement.lang=l==='fa'?'fa':'en';document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.classList.toggle('fa',l==='fa');document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=l==='fa'?e.dataset.fa:e.dataset.en});document.getElementById('langBtn').textContent=l==='fa'?'English':'فارسی';document.title=l==='fa'?'محمد مهدی قدمنان — مهندسی کامپیوتر و هوش مصنوعی':'Mahdi Ghodmanan — Computer Engineering & AI';localStorage.setItem('lang',l)}
 function toggleLang(){apply(lang==='en'?'fa':'en')}
 apply(lang);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Scroll progress + header + hero parallax */
+const prog=document.getElementById('progress'),header=document.getElementById('siteHeader'),heroBg=document.getElementById('heroBg');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;prog.style.width=(max>0?h.scrollTop/max*100:0)+'%';header.classList.toggle('scrolled',h.scrollTop>40);if(!reduced&&h.scrollTop<innerHeight)heroBg.style.transform='translateY('+(h.scrollTop*.28)+'px)'},{passive:true});
+/* Reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* Active nav */
+const navLinks=[...document.querySelectorAll('.links a[href^="#"]')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+/* Card tilt */
+if(!reduced&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-4px)'});
+  card.addEventListener('pointerleave',()=>{card.style.transform=''});
+ });
+}
+/* Hero particles */
+if(!reduced){
+ const cv=document.getElementById('particles'),ctx=cv.getContext('2d');let W,H,pts=[],mx=-999,my=-999;
+ function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;const n=Math.min(90,Math.floor(W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6}))}
+ size();addEventListener('resize',size);
+ cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+ cv.parentElement.addEventListener('pointerleave',()=>{mx=my=-999});
+ (function tick(){ctx.clearRect(0,0,W,H);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+   const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<14400){const d=Math.sqrt(d2)||1;p.x+=dx/d*1.1;p.y+=dy/d*1.1}
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle='rgba(45,212,191,.75)';ctx.fill()}
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;if(d2<12100){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle='rgba(45,212,191,'+(0.16*(1-d2/12100))+')';ctx.stroke()}}
+  requestAnimationFrame(tick)})();
+}
 </script>
 </body>
 </html>
