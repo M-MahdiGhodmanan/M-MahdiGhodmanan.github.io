@@ -196,7 +196,8 @@ body.fa footer{font-family:'Vazirmatn',Tahoma,sans-serif}
 <div class="plinks"><a href="https://github.com/M-MahdiGhodmanan/Qanun" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/M-MahdiGhodmanan/Qanun/releases" target="_blank" rel="noopener" data-en="Releases" data-fa="نسخه‌ها">Releases</a></div>
 </div></article>
 <article class="project tilt reveal">
-<div class="body" style="grid-column:1/-1"><h3>Muse Telegram Assistant</h3>
+<div class="shot"><img src="assets/muse-telegram-assistant.jpg" alt="Jolly, the Muse mascot, with glowing Telegram chat bubbles and paper planes" data-alt-en="Jolly, the Muse mascot, with glowing Telegram chat bubbles and paper planes" data-alt-fa="جالی، نماد میوز، کنار حباب‌های گفتگوی درخشان تلگرام و موشک‌های کاغذی" loading="lazy" width="1080" height="608"></div>
+<div class="body"><h3>Muse Telegram Assistant</h3>
 <p data-en="Open-source Telegram assistant agent on Cloudflare Workers: live task status, queueing, Workers AI voice transcription and instant titles, dashboard and private mini app — documented in English and Persian for anyone to run their own." data-fa="ایجنت دستیار تلگرام متن‌باز روی Cloudflare Workers: وضعیت زنده تسک، صف‌بندی، تبدیل ویس به متن و عنوان فوری با Workers AI، داشبورد و مینی‌اپ خصوصی — با مستندات انگلیسی و فارسی برای راه‌اندازی توسط هر کاربر.">Open-source Telegram assistant agent on Cloudflare Workers: live task status, queueing, Workers AI voice transcription and instant titles, dashboard and private mini app — documented in English and Persian for anyone to run their own.</p>
 <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag">Telegram</span><span class="tag">Workers AI</span><span class="tag">D1</span></div>
 <div class="plinks"><a href="https://github.com/M-MahdiGhodmanan/muse-telegram-assistant" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -215,7 +216,7 @@ body.fa footer{font-family:'Vazirmatn',Tahoma,sans-serif}
 </div>
 <script>
 let lang=localStorage.getItem('lang')||'en';
-function apply(l){lang=l;document.documentElement.lang=l==='fa'?'fa':'en';document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.classList.toggle('fa',l==='fa');document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=l==='fa'?e.dataset.fa:e.dataset.en});document.getElementById('langBtn').textContent=l==='fa'?'English':'فارسی';document.title=l==='fa'?'محمد مهدی قدمنان — مهندسی کامپیوتر و هوش مصنوعی':'Mahdi Ghodmanan — Computer Engineering & AI';localStorage.setItem('lang',l)}
+function apply(l){lang=l;document.documentElement.lang=l==='fa'?'fa':'en';document.documentElement.dir=l==='fa'?'rtl':'ltr';document.body.classList.toggle('fa',l==='fa');document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=l==='fa'?e.dataset.fa:e.dataset.en});document.querySelectorAll('[data-alt-en]').forEach(e=>{e.alt=l==='fa'?e.dataset.altFa:e.dataset.altEn});document.getElementById('langBtn').textContent=l==='fa'?'English':'فارسی';document.title=l==='fa'?'محمد مهدی قدمنان — مهندسی کامپیوتر و هوش مصنوعی':'Mahdi Ghodmanan — Computer Engineering & AI';localStorage.setItem('lang',l)}
 function toggleLang(){apply(lang==='en'?'fa':'en')}
 apply(lang);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
